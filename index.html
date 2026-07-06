@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Dossier — Consulting Track / Cybersecurity Risk Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0B1E33;
+    --navy-panel:#122A45;
+    --navy-line:#1D3A5A;
+    --teal:#2DD4BF;
+    --amber:#F5A623;
+    --ink:#EDF2F7;
+    --slate:#8CA3BD;
+    --slate-dim:#5A7690;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(45,212,191,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(245,166,35,0.07), transparent 55%),
+      var(--navy-deep);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--teal); color:var(--navy-deep);}
+
+  .scanline{
+    position:fixed; top:0; left:0; width:100%; height:2px;
+    background:linear-gradient(90deg, transparent, var(--teal), transparent);
+    opacity:0.5; animation:scan 6s linear infinite; z-index:50; pointer-events:none;
+  }
+  @keyframes scan{ 0%{top:0%;} 100%{top:100%;} }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:36px 28px 80px;}
+
+  header.top{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    border-bottom:1px solid var(--navy-line); padding-bottom:22px; margin-bottom:34px;
+    flex-wrap:wrap; gap:16px;
+  }
+  .brand-eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.18em;
+    color:var(--teal); text-transform:uppercase; margin-bottom:8px;
+  }
+  h1.title{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(28px,4vw,44px);
+    margin:0; line-height:1.05; letter-spacing:-0.01em;
+  }
+  .title span{color:var(--slate);}
+  .meta-block{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--slate);
+    text-align:right; line-height:1.7;
+  }
+  .meta-block .val{color:var(--ink);}
+  .status-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--teal); margin-right:6px; box-shadow:0 0 8px var(--teal); animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+  nav.tabs{
+    display:flex; gap:4px; margin-bottom:32px; border:1px solid var(--navy-line);
+    border-radius:var(--radius); padding:4px; background:rgba(255,255,255,0.02); width:fit-content;
+  }
+  nav.tabs button{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:0.04em;
+    background:transparent; border:none; color:var(--slate); padding:9px 18px;
+    border-radius:7px; cursor:pointer; transition:all .2s ease; text-transform:uppercase;
+  }
+  nav.tabs button:hover{color:var(--ink);}
+  nav.tabs button.active{background:var(--teal); color:var(--navy-deep); font-weight:600;}
+
+  .view{display:none; animation:fade .4s ease;}
+  .view.active{display:block;}
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:22px;}
+  @media (max-width:860px){.grid{grid-template-columns:1fr;}}
+
+  .panel{
+    background:var(--navy-panel); border:1px solid var(--navy-line); border-radius:var(--radius);
+    padding:26px 28px;
+  }
+  .panel + .panel{margin-top:22px;}
+  .panel h2{
+    font-family:'Space Grotesk', sans-serif; font-size:19px; margin:0 0 6px; font-weight:600;
+    display:flex; align-items:center; gap:10px;
+  }
+  .panel h2 .num{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--teal);
+    border:1px solid var(--navy-line); padding:2px 7px; border-radius:5px;
+  }
+  .panel .sub{color:var(--slate); font-size:13px; margin:0 0 20px;}
+  .panel p.body-text{color:#C8D6E5; font-size:14.5px; line-height:1.75; margin:0 0 14px;}
+  .panel p.body-text:last-child{margin-bottom:0;}
+  .panel p.body-text strong{color:var(--ink); font-weight:600;}
+
+  .pillar-list{list-style:none; margin:0; padding:0; display:grid; gap:12px;}
+  .pillar-list li{
+    display:flex; gap:12px; align-items:flex-start; font-size:14px; color:#C8D6E5;
+    padding:12px 14px; background:rgba(255,255,255,0.02); border:1px solid var(--navy-line); border-radius:8px;
+  }
+  .pillar-list li .tick{color:var(--teal); font-family:'JetBrains Mono',monospace; font-weight:600; flex-shrink:0;}
+
+  .goal-timeline{position:relative; padding-left:22px; margin-top:6px;}
+  .goal-timeline::before{content:''; position:absolute; left:5px; top:4px; bottom:4px; width:1px; background:var(--navy-line);}
+  .goal-step{position:relative; padding-bottom:22px;}
+  .goal-step:last-child{padding-bottom:0;}
+  .goal-step::before{
+    content:''; position:absolute; left:-22px; top:3px; width:9px; height:9px; border-radius:50%;
+    background:var(--navy-deep); border:2px solid var(--teal);
+  }
+  .goal-step .label{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--teal); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;}
+  .goal-step .txt{font-size:14px; color:#C8D6E5; line-height:1.6;}
+
+  /* Threat radar - signature element */
+  .radar-card{display:flex; flex-direction:column; align-items:center; text-align:center;}
+  .radar-svg{width:100%; max-width:340px; height:auto;}
+  .radar-caption{font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--slate-dim); margin-top:10px;}
+
+  .threat-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px;}
+  @media (max-width:600px){.threat-grid{grid-template-columns:1fr;}}
+  .threat-card{
+    border:1px solid var(--navy-line); border-radius:9px; padding:16px 17px; background:rgba(255,255,255,0.02);
+    position:relative; overflow:hidden;
+  }
+  .threat-card::before{content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--sev-color, var(--teal));}
+  .threat-card .t-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .threat-card .t-name{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:14.5px;}
+  .threat-card .t-sev{
+    font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.05em; text-transform:uppercase;
+    padding:2px 8px; border-radius:20px; color:var(--navy-deep); font-weight:700; background:var(--sev-color, var(--teal));
+  }
+  .threat-card p{font-size:13px; color:var(--slate); line-height:1.6; margin:0;}
+
+  .stat-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:22px;}
+  @media (max-width:700px){.stat-strip{grid-template-columns:1fr;}}
+  .stat-box{
+    border:1px solid var(--navy-line); border-radius:9px; padding:18px 20px; background:var(--navy-panel);
+  }
+  .stat-box .num{font-family:'JetBrains Mono', monospace; font-size:26px; color:var(--teal); font-weight:600;}
+  .stat-box .lab{font-size:12px; color:var(--slate); margin-top:4px; line-height:1.4;}
+
+  .skill-bars{display:grid; gap:14px;}
+  .skill-row .top{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;}
+  .skill-row .top .name{color:var(--ink); font-weight:500;}
+  .skill-row .top .pct{font-family:'JetBrains Mono', monospace; color:var(--teal); font-size:12px;}
+  .bar-track{height:6px; border-radius:4px; background:var(--navy-line); overflow:hidden;}
+  .bar-fill{height:100%; background:linear-gradient(90deg, var(--teal), #7FE7D8); border-radius:4px; width:0; transition:width 1.1s cubic-bezier(.2,.8,.2,1);}
+
+  footer.foot{margin-top:44px; padding-top:20px; border-top:1px solid var(--navy-line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  footer.foot span{font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--slate-dim);}
+
+  @media (prefers-reduced-motion: reduce){
+    .scanline, .status-dot{animation:none;}
+    .bar-fill{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="brand-eyebrow">Career Dossier · Track: Consulting</div>
+      <h1 class="title">Aabha <span>— Goal &amp; Risk Brief</span></h1>
+    </div>
+    <div class="meta-block">
+      <div><span class="status-dot"></span>STATUS: <span class="val">ACTIVE TRACK</span></div>
+      <div>BACKGROUND: <span class="val">Commerce → Product Management</span></div>
+      <div>FOCUS AREA: <span class="val">Cybersecurity Risk, Finance Sector</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="active" data-view="goal">01 · Career Goal</button>
+    <button data-view="problem">02 · Sector Problem</button>
+  </nav>
+
+  <!-- VIEW 1: CAREER GOAL -->
+  <section class="view active" id="view-goal">
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <h2><span class="num">01</span> Why Consulting</h2>
+          <p class="sub">Personal statement of intent</p>
+          <p class="body-text">Consulting offers the chance to solve <strong>complex business problems across industries</strong> while creating measurable value for organizations — combining analytical thinking, strategic decision-making, and continuous learning.</p>
+          <p class="body-text">Coming from a <strong>commerce background</strong> and currently pursuing <strong>Product Management</strong>, the interest lies in how businesses identify challenges, design practical solutions, and implement them effectively.</p>
+          <p class="body-text">Consulting provides exposure to diverse business environments — building strong <strong>problem-solving, communication, stakeholder management,</strong> and <strong>leadership</strong> skills along the way.</p>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">02</span> Skill Runway</h2>
+          <p class="sub">Capabilities this path is built to develop</p>
+          <div class="skill-bars">
+            <div class="skill-row">
+              <div class="top"><span class="name">Analytical &amp; problem-solving</span><span class="pct">HIGH PRIORITY</span></div>
+              <div class="bar-track"><div class="bar-fill" data-pct="92"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="top"><span class="name">Stakeholder management</span><span class="pct">HIGH PRIORITY</span></div>
+              <div class="bar-track"><div class="bar-fill" data-pct="85"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="top"><span class="name">Communication</span><span class="pct">CORE</span></div>
+              <div class="bar-track"><div class="bar-fill" data-pct="80"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="top"><span class="name">Leadership</span><span class="pct">GROWING</span></div>
+              <div class="bar-track"><div class="bar-fill" data-pct="70"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="top"><span class="name">Data-driven decision-making</span><span class="pct">GROWING</span></div>
+              <div class="bar-track"><div class="bar-fill" data-pct="75"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2><span class="num">03</span> Long-Term Trajectory</h2>
+          <p class="sub">Where this path is headed</p>
+          <div class="goal-timeline">
+            <div class="goal-step">
+              <div class="label">Now</div>
+              <div class="txt">Commerce foundation + Product Management study, building a bridge between business and execution.</div>
+            </div>
+            <div class="goal-step">
+              <div class="label">Near Term</div>
+              <div class="txt">Enter consulting to develop cross-industry problem-solving and client-facing skills.</div>
+            </div>
+            <div class="goal-step">
+              <div class="label">Long Term</div>
+              <div class="txt">Become a consultant who helps organizations improve <strong style="color:var(--ink)">operational efficiency</strong>, manage <strong style="color:var(--ink)">business risk</strong>, and drive <strong style="color:var(--ink)">sustainable growth</strong> through data-driven, customer-centric solutions.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">04</span> Guiding Principle</h2>
+          <p class="body-text">Consulting is valued as a career that allows continuous learning, adaptability to changing business environments, and the ability to make a <strong>meaningful impact</strong> on organizations — not just solve isolated problems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: SECTOR PROBLEM -->
+  <section class="view" id="view-problem">
+    <div class="stat-strip">
+      <div class="stat-box"><div class="num">01</div><div class="lab">Problem selected out of the finance sector's major challenges</div></div>
+      <div class="stat-box"><div class="num">5</div><div class="lab">Distinct threat categories identified in the brief</div></div>
+      <div class="stat-box"><div class="num">↑</div><div class="lab">Exposure rising with digital banking &amp; cloud adoption</div></div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <h2><span class="num">02</span> The Problem: Cybersecurity Risk</h2>
+          <p class="sub">Major challenge facing finance companies</p>
+          <p class="body-text">Financial institutions handle highly sensitive <strong>customer information, digital transactions, payment systems,</strong> and <strong>confidential financial records.</strong></p>
+          <p class="body-text">As digital banking, cloud technologies, and online financial services continue to expand, cyber threats have become <strong>more frequent and sophisticated</strong> — and can result in significant consequences for institutions that aren't prepared.</p>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">03</span> Threat Landscape</h2>
+          <p class="sub">Categories named in the brief</p>
+          <div class="threat-grid">
+            <div class="threat-card" style="--sev-color:#F5A623;">
+              <div class="t-head"><span class="t-name">Data Breaches</span><span class="t-sev">Severe</span></div>
+              <p>Unauthorized exposure of confidential customer and financial records.</p>
+            </div>
+            <div class="threat-card" style="--sev-color:#F5A623;">
+              <div class="t-head"><span class="t-name">Ransomware</span><span class="t-sev">Severe</span></div>
+              <p>Malicious lockout of systems and data, halting operations until demands are met.</p>
+            </div>
+            <div class="threat-card" style="--sev-color:#2DD4BF;">
+              <div class="t-head"><span class="t-name">Identity Theft</span><span class="t-sev">Elevated</span></div>
+              <p>Misuse of stolen customer identity data for fraudulent activity.</p>
+            </div>
+            <div class="threat-card" style="--sev-color:#2DD4BF;">
+              <div class="t-head"><span class="t-name">Payment Fraud</span><span class="t-sev">Elevated</span></div>
+              <p>Manipulation or interception of digital payment and transaction systems.</p>
+            </div>
+            <div class="threat-card" style="--sev-color:#5A7690; grid-column:1/-1;">
+              <div class="t-head"><span class="t-name">Regulatory Non-Compliance</span><span class="t-sev">Ongoing</span></div>
+              <p>Failure to meet evolving data protection and financial security regulations, compounding the impact of the risks above.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel radar-card">
+          <h2 style="align-self:flex-start;"><span class="num">04</span> Risk Map</h2>
+          <p class="sub" style="align-self:flex-start;">Relative emphasis across named threats</p>
+          <svg class="radar-svg" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+            <!-- grid rings -->
+            <g stroke="#1D3A5A" fill="none">
+              <circle cx="160" cy="160" r="120"/>
+              <circle cx="160" cy="160" r="90"/>
+              <circle cx="160" cy="160" r="60"/>
+              <circle cx="160" cy="160" r="30"/>
+            </g>
+            <!-- axes for 5 categories -->
+            <g id="axes" stroke="#1D3A5A"></g>
+            <!-- data polygon -->
+            <polygon id="risk-poly" points="" fill="rgba(45,212,191,0.18)" stroke="#2DD4BF" stroke-width="2"/>
+            <g id="axis-labels" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8CA3BD"></g>
+            <!-- sweep -->
+            <line id="sweep" x1="160" y1="160" x2="160" y2="40" stroke="#2DD4BF" stroke-width="1.5" opacity="0.7"/>
+          </svg>
+          <div class="radar-caption">Data Breach · Ransomware · Payment Fraud · Identity Theft · Compliance</div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">05</span> Why It Matters</h2>
+          <p class="body-text">Trust is the core product of a financial institution. A single unresolved cybersecurity failure touches customer confidence, transaction integrity, and regulatory standing <strong>simultaneously</strong> — making this a sector-defining problem rather than a purely technical one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>SOURCE: PERSONAL CAREER STATEMENT + SECTOR BRIEF</span>
+    <span>TRACK: CONSULTING · SECTOR: FINANCIAL SERVICES</span>
+  </footer>
+</div>
+
+<script>
+  // Tab switching
+  const buttons = document.querySelectorAll('nav.tabs button');
+  const views = document.querySelectorAll('.view');
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      buttons.forEach(b=>b.classList.remove('active'));
+      views.forEach(v=>v.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('view-'+btn.dataset.view).classList.add('active');
+      if(btn.dataset.view==='goal') animateBars();
+    });
+  });
+
+  function animateBars(){
+    document.querySelectorAll('.bar-fill').forEach(el=>{
+      const pct = el.getAttribute('data-pct');
+      el.style.width = '0%';
+      requestAnimationFrame(()=>{ setTimeout(()=>{ el.style.width = pct+'%'; }, 60); });
+    });
+  }
+  animateBars();
+
+  // Radar chart build
+  (function buildRadar(){
+    const cx=160, cy=160, R=120;
+    const labels = ['Data\nBreach','Ransomware','Payment\nFraud','Identity\nTheft','Compliance'];
+    const values = [0.92, 0.88, 0.7, 0.68, 0.6]; // illustrative relative emphasis, not sourced statistics
+    const n = labels.length;
+    const axesG = document.getElementById('axes');
+    const labelsG = document.getElementById('axis-labels');
+    let points = [];
+
+    for(let i=0;i<n;i++){
+      const angle = (Math.PI*2*i/n) - Math.PI/2;
+      const x = cx + R*Math.cos(angle);
+      const y = cy + R*Math.sin(angle);
+      const axis = document.createElementNS('http://www.w3.org/2000/svg','line');
+      axis.setAttribute('x1',cx); axis.setAttribute('y1',cy);
+      axis.setAttribute('x2',x); axis.setAttribute('y2',y);
+      axesG.appendChild(axis);
+
+      const lx = cx + (R+22)*Math.cos(angle);
+      const ly = cy + (R+22)*Math.sin(angle);
+      const lines = labels[i].split('\n');
+      lines.forEach((line, li)=>{
+        const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+        t.setAttribute('x', lx); t.setAttribute('y', ly + li*11 - (lines.length>1?4:0));
+        t.setAttribute('text-anchor','middle');
+        t.textContent = line;
+        labelsG.appendChild(t);
+      });
+
+      const vr = R * values[i];
+      const vx = cx + vr*Math.cos(angle);
+      const vy = cy + vr*Math.sin(angle);
+      points.push(vx+','+vy);
+    }
+    document.getElementById('risk-poly').setAttribute('points', points.join(' '));
+
+    // sweep animation
+    let a = -Math.PI/2;
+    const sweep = document.getElementById('sweep');
+    function animateSweep(){
+      a += 0.012;
+      const x2 = cx + R*Math.cos(a);
+      const y2 = cy + R*Math.sin(a);
+      sweep.setAttribute('x2', x2); sweep.setAttribute('y2', y2);
+      requestAnimationFrame(animateSweep);
+    }
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      animateSweep();
+    }
+  })();
+</script>
+</body>
+</html>
